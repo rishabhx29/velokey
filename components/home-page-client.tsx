@@ -175,11 +175,9 @@ export default function Page() {
   if (isFinished) {
     mainLayoutClass = "flex-1 justify-center px-10 py-2"
   } else if (showFooter) {
-    // Keep the test vertically centered in the space above the keyboard.
-    // Anchoring it to the bottom (the old lg:justify-end) left a large empty
-    // band under the header on tall screens and squeezed the toolbar against
-    // the header on shorter laptops.
-    mainLayoutClass = "flex-1 items-center justify-center"
+    // Keep the test near the header - a small gap under the navbar - instead
+    // of floating it in the middle of the page above the keyboard.
+    mainLayoutClass = "flex-1 items-center justify-start pt-6"
   }
 
   return (
