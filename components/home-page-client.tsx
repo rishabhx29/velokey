@@ -160,8 +160,11 @@ export default function Page() {
   if (isFinished) {
     mainLayoutClass = "flex-1 justify-center px-10 py-2"
   } else if (showFooter) {
-    mainLayoutClass =
-      "flex-1 items-center justify-center lg:justify-end lg:pb-8"
+    // Keep the test vertically centered in the space above the keyboard.
+    // Anchoring it to the bottom (the old lg:justify-end) left a large empty
+    // band under the header on tall screens and squeezed the toolbar against
+    // the header on shorter laptops.
+    mainLayoutClass = "flex-1 items-center justify-center"
   }
 
   return (
@@ -211,12 +214,19 @@ export default function Page() {
 
         {!isFinished && (
           <footer
-            className="relative hidden shrink-0 items-end justify-center transition-all duration-300 md:flex"
+            className={cn(
+              "relative hidden shrink-0 items-end justify-center transition-all duration-300 md:flex",
+              showKeyboard && "pb-4"
+            )}
             style={{ height: showKeyboard ? "auto" : 0, overflow: "visible" }}
           >
             <div
               className={cn(
-                "flex w-full origin-bottom scale-[0.68] justify-center transition-all duration-300 lg:scale-[0.8] xl:scale-[0.85]",
+                // Use zoom (not transform scale) so the footer reserves only
+                // the keyboard's *visual* height. A transform scale shrinks
+                // the keys but leaves their full layout box in flow, adding a
+                // dead band above the keyboard that pushed the test upward.
+                "flex w-full origin-bottom [zoom:0.68] justify-center transition-all duration-300 lg:[zoom:0.8] xl:[zoom:0.85]",
                 !showKeyboard && "pointer-events-none scale-y-0 opacity-0"
               )}
             >
