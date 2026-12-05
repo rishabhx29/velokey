@@ -156,6 +156,21 @@ export default function Page() {
 
   const showFooter = !isFinished && showKeyboard
 
+  // Scale the on-screen keyboard with the viewport height so it keeps the
+  // same share of the page at every size. 1600x900 is the design reference
+  // (zoom 0.85); on taller screens the keys grow instead of leaving a dead
+  // band between the typing test and the keyboard.
+  const [keyboardZoom, setKeyboardZoom] = useState<number | null>(null)
+  useEffect(() => {
+    const updateZoom = () => {
+      const zoom = Math.min(2, Math.max(0.5, (window.innerHeight / 900) * 0.85))
+      setKeyboardZoom(zoom)
+    }
+    updateZoom()
+    window.addEventListener("resize", updateZoom)
+    return () => window.removeEventListener("resize", updateZoom)
+  }, [])
+
   let mainLayoutClass = "flex-1 items-center"
   if (isFinished) {
     mainLayoutClass = "flex-1 justify-center px-10 py-2"
@@ -226,9 +241,12 @@ export default function Page() {
                 // the keyboard's *visual* height. A transform scale shrinks
                 // the keys but leaves their full layout box in flow, adding a
                 // dead band above the keyboard that pushed the test upward.
+                // The inline zoom below overrides these breakpoint fallbacks
+                // once the viewport height is known.
                 "flex w-full origin-bottom [zoom:0.68] justify-center transition-all duration-300 lg:[zoom:0.8] xl:[zoom:0.85]",
                 !showKeyboard && "pointer-events-none scale-y-0 opacity-0"
               )}
+              style={keyboardZoom ? { zoom: keyboardZoom } : undefined}
             >
               {keyboardStyle === "magic" && (
                 <MagicKeyboard
