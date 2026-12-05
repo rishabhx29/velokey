@@ -84,11 +84,11 @@ export const SOUND_PACKS: SoundPackOption[] = [
 export type FontSize = "xs" | "sm" | "md" | "lg" | "xl"
 
 export const FONT_SIZES: { id: FontSize; label: string; rem: string }[] = [
-  { id: "xs", label: "XS", rem: "1rem" },
-  { id: "sm", label: "SM", rem: "1.25rem" },
-  { id: "md", label: "MD", rem: "1.5rem" },
-  { id: "lg", label: "LG", rem: "1.875rem" },
-  { id: "xl", label: "XL", rem: "2.25rem" },
+  { id: "xs", label: "XS", rem: "1.25rem" },
+  { id: "sm", label: "SM", rem: "1.5rem" },
+  { id: "md", label: "MD", rem: "1.75rem" },
+  { id: "lg", label: "LG", rem: "2rem" },
+  { id: "xl", label: "XL", rem: "2.5rem" },
 ]
 
 // ─────────────────────────────────────────────────────────────────────────────

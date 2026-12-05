@@ -12,6 +12,7 @@ import { useAppChrome } from "@/components/app-chrome"
 import { cn } from "@/lib/utils"
 import { useShikiTokens } from "@/hooks/use-shiki"
 import { CODE_MANIFEST, getCodeContent } from "@/lib/code"
+import { FONT_SIZES } from "@/lib/settings-data"
 import { useTheme } from "next-themes"
 
 function getHintOpacity(
@@ -29,13 +30,9 @@ function getWordsOpacity(resetting: boolean, isFocused: boolean): number {
   return 0.15
 }
 
-const FONT_SIZE_REM: Record<string, string> = {
-  xs: "1rem",
-  sm: "1.25rem",
-  md: "1.5rem",
-  lg: "1.875rem",
-  xl: "2.25rem",
-}
+const FONT_SIZE_REM: Record<string, string> = Object.fromEntries(
+  FONT_SIZES.map((size) => [size.id, size.rem])
+)
 
 /**
  * One word in the plain (non-code) typing flow. Derives its own display state
